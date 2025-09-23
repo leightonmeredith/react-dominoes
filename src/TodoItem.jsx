@@ -1,16 +1,25 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './App.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 function TodoItem({title, desc, completed}) {
+    const [isCompleted ,setComplete] = useState(completed)
+
+    const toggleButton = (_v) => {
+        console.log(_v)
+        setComplete((prev) => {
+            let current = !prev
+            return current
+        }
+    );
+  };
+
+
     let descText = (!desc) ? 'Default Text' : desc
 
-    let completeText = 'Not Completed'
-    let completeClass = 'danger'
-    if (completed) {
-        completeText = 'Completed'
-        completeClass = 'success'
-    }
+    let completeText = isCompleted ? 'Completed' :'Not Completed';
+    let completeClass = isCompleted ? 'success': 'danger'
+    
     let buttonClass = `btn btn-${completeClass}`
 
   return (
@@ -20,7 +29,7 @@ function TodoItem({title, desc, completed}) {
         <p>{descText}</p>
     </div>
         {/* button.btn.btn-success */}
-    <button className={buttonClass}>{completeText}</button>
+    <button className={buttonClass} onClick={toggleButton}>{completeText}</button>
     </div>         
   )
 }
