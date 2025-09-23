@@ -1,7 +1,8 @@
 // import { useState } from 'react'
 // import reactLogo from './assets/react.svg'
 // import viteLogo from '/vite.svg'
-import React from 'react';
+// import React from 'react';
+import TodoItem from './TodoItem'
 import './App.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
 
@@ -13,14 +14,16 @@ function App() {
       <div className='container'>
         <div className='mt-2 mb-5'>todo create</div>
         <div>
-          <div className='todo-item p-3 mb-5 d-flex justify-content-between rounded'>
+          <TodoItem title="Item 1" desc="Item 1 Desc" completed={true} />
+          <TodoItem title="Item 2" completed={false} />
+          
+          {/* <div className='todo-item p-3 mb-5 d-flex justify-content-between rounded'>
             <div>
               <h5>Item1</h5>
               <p>Short desc</p>
             </div>
-            {/* button.btn.btn-success */}
-            <button className='btn btn-success'>Completed</button>
-          </div>          
+            <button className='btn btn-danger'>Not Completed</button>
+          </div>          */}
         </div>
       </div>
 
