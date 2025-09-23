@@ -5,18 +5,39 @@
 import TodoItem from './TodoItem'
 import './App.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
+import { useState } from 'react';
 
 function App() {
   // const [count, setCount] = useState(0)
 // export default class App extends React.Component {
+
+const [todoItems, setTodoItems] = useState([
+  {title: 'Item 1', desc: 'Item 1 Desc', completed: true},
+  {title: 'Item 2', completed: true},
+  {title: 'Item 3', desc: 'Item 3 Desc', completed: false},
+]);
+
+const handleToggleCompleted = (index) => {
+    setTodoItems((prev) =>
+      prev.map((item, i) =>
+        i === index ? { ...item, completed: !item.completed } : item
+      )
+    );
+  };
+
+let items = todoItems.map((item, index) => (
+  <TodoItem key={index} title={item.title} desc={item.desc} completed={item.completed} onToggleCompleted={()=> handleToggleCompleted(index)}/>
+))
+
   return (
     <>
       <div className='container'>
         <div className='mt-2 mb-5'>todo create</div>
         <div>
-          <TodoItem title="Item 1" desc="Item 1 Desc" completed={true} />
-          <TodoItem title="Item 2" completed={false} />
-          
+          {items}
+          {/* <TodoItem title="Item 1" desc="Item 1 Desc" completed={true} />
+          <TodoItem title="Item 2" completed={false} /> */}
+
           {/* <div className='todo-item p-3 mb-5 d-flex justify-content-between rounded'>
             <div>
               <h5>Item1</h5>
