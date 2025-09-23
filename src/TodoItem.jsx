@@ -3,15 +3,24 @@ import './App.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 function TodoItem({title, desc, completed}) {
-    // this.prop
+    let descText = (!desc) ? 'Default Text' : desc
+
+    let completeText = 'Not Completed'
+    let completeClass = 'danger'
+    if (completed) {
+        completeText = 'Completed'
+        completeClass = 'success'
+    }
+    let buttonClass = `btn btn-${completeClass}`
+
   return (
     <div className='todo-item p-3 mb-5 d-flex justify-content-between rounded'>
     <div>
         <h5>{title}</h5>
-        <p>{(!desc) ? 'Default Text' : desc}</p>
+        <p>{descText}</p>
     </div>
         {/* button.btn.btn-success */}
-    <button className='btn btn-danger'>{(!completed) ? 'Completed': 'Not Completed'}</button>
+    <button className={buttonClass}>{completeText}</button>
     </div>         
   )
 }
