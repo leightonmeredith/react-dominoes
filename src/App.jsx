@@ -6,6 +6,7 @@ import TodoItem from './TodoItem'
 import './App.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { useState } from 'react';
+import CreateTodo from './CreateTodo';
 
 function App() {
   // const [count, setCount] = useState(0)
@@ -16,6 +17,12 @@ const [todoItems, setTodoItems] = useState([
   {title: 'Item 2', completed: true},
   {title: 'Item 3', desc: 'Item 3 Desc', completed: false},
 ]);
+
+const addItem = (title) => {
+    const newItem = { title, completed: false };
+    setTodoItems((prev) => [...prev, newItem]);
+  };
+
 
 const handleToggleCompleted = (index) => {
     setTodoItems((prev) =>
@@ -32,7 +39,7 @@ let items = todoItems.map((item, index) => (
   return (
     <>
       <div className='container'>
-        <div className='mt-2 mb-5'>todo create</div>
+        <div className='mt-2 mb-5'><CreateTodo onCreateItem={addItem}/></div>
         <div>
           {items}
           {/* <TodoItem title="Item 1" desc="Item 1 Desc" completed={true} />

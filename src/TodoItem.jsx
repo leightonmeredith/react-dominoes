@@ -13,13 +13,10 @@ function TodoItem({title, desc, completed, onToggleCompleted}) {
 //     );
 //   };
 
-
     let descText = desc || 'Default Text'
-
     let completeText = completed ? 'Completed' :'Not Completed';
-    let completeClass = completed ? 'success': 'danger'
-    
-    let buttonClass = `btn btn-${completeClass}`
+    // let completeClass = completed ? 'success': 'danger'    
+    let buttonClass = `btn btn-${completed ? 'success': 'danger'}`
 
   return (
     <div className='todo-item p-3 mb-5 d-flex justify-content-between rounded'>
