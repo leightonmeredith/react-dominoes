@@ -7,6 +7,7 @@ import './App.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { useState } from 'react';
 import CreateTodo from './CreateTodo';
+import EditModal from './EditModal'
 
 function App() {
   // const [count, setCount] = useState(0)
@@ -23,6 +24,11 @@ const addItem = (title) => {
     setTodoItems((prev) => [...prev, newItem]);
   };
 
+  const onEdit = (newTitle, newDesc) => {
+    
+
+  }
+
 
 const handleToggleCompleted = (index) => {
     setTodoItems((prev) =>
@@ -33,7 +39,16 @@ const handleToggleCompleted = (index) => {
   };
 
 let items = todoItems.map((item, index) => (
-  <TodoItem key={index} title={item.title} desc={item.desc} completed={item.completed} onToggleCompleted={()=> handleToggleCompleted(index)}/>
+  <div className='row align-items-center p-3'>
+    <div className='col-11'>
+    <TodoItem key={index} title={item.title} desc={item.desc} completed={item.completed} onToggleCompleted={() => handleToggleCompleted(index)}/>
+    </div>
+    <div className="col">
+      <EditModal initialTitle={item.title}
+          initialDesc={item.desc}
+          onSave={(newTitle, newDesc) => onEdit(newTitle, newDesc)}/>
+    </div>
+  </div>
 ))
 
   return (
