@@ -24,11 +24,20 @@ const addItem = (title) => {
     setTodoItems((prev) => [...prev, newItem]);
   };
 
-  const onEdit = (newTitle, newDesc) => {
-    
-
+  const saveItem = (index, editedItem) => {
+    setTodoItems((prev) =>
+      prev.map((item, i) => {
+        if(i === index) {
+          item.title = editedItem.title;
+          item.desc = editedItem.desc
+          return item
+        } else {
+          return item
+        }
+      }
+      )
+    );
   }
-
 
 const handleToggleCompleted = (index) => {
     setTodoItems((prev) =>
@@ -39,14 +48,16 @@ const handleToggleCompleted = (index) => {
   };
 
 let items = todoItems.map((item, index) => (
-  <div className='row align-items-center p-3'>
+  <div className='row align-items-center p-3' key={index}>
     <div className='col-11'>
-    <TodoItem key={index} title={item.title} desc={item.desc} completed={item.completed} onToggleCompleted={() => handleToggleCompleted(index)}/>
+    <TodoItem title={item.title} 
+    desc={item.desc} completed={item.completed} 
+    onToggleCompleted={() => handleToggleCompleted(index)}/>
     </div>
     <div className="col">
       <EditModal initialTitle={item.title}
           initialDesc={item.desc}
-          onSave={(newTitle, newDesc) => onEdit(newTitle, newDesc)}/>
+          onSave={(editedItem) => saveItem(index, editedItem)}/>
     </div>
   </div>
 ))

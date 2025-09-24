@@ -12,12 +12,14 @@ function EditModal({ initialTitle, initialDesc, onSave }) {
 
     const handleSave = () => {
         if (onSave) {
-        onSave(title, desc);
+            onSave({title, desc});
         }
         handleClose();
     };
 
     const modalRef = useRef(null);
+    const titleRef = useRef(null);
+    const descRef = useRef(null)
 
   return (
     <>
@@ -50,18 +52,23 @@ function EditModal({ initialTitle, initialDesc, onSave }) {
                     type="text"
                     className="form-control"
                     placeholder="Title"
-                    value={title}
+                    ref={titleRef}
+                    defaultValue={title}
                     onChange={(e) => setTitle(e.target.value)}
                   />
                 </div>
                 <div className="mb-3">
-                  <input
+                    <textarea cols="30" rows="5" ref={descRef}
+                    className="form-control" placeholder="Description" 
+                    defaultValue={desc} onChange={(e) => setDesc(e.target.value)}>
+                    </textarea>
+                  {/* <input
                     type="text"
                     className="form-control"
                     placeholder="Description"
                     value={desc}
                     onChange={(e) => setDesc(e.target.value)}
-                  />
+                  /> */}
                 </div>
               </div>
 
