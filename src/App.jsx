@@ -1,23 +1,18 @@
-// import { useState } from 'react'
-// import reactLogo from './assets/react.svg'
-// import viteLogo from '/vite.svg'
-// import React from 'react';
 import TodoItem from './TodoItem'
 import './App.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import CreateTodo from './CreateTodo';
 import EditModal from './EditModal'
+import itemStorage from './item-storage';
 
 function App() {
-  // const [count, setCount] = useState(0)
-// export default class App extends React.Component {
 
-const [todoItems, setTodoItems] = useState([
-  {title: 'Item 1', desc: 'Item 1 Desc', completed: true},
-  {title: 'Item 2', completed: true},
-  {title: 'Item 3', desc: 'Item 3 Desc', completed: false},
-]);
+const [todoItems, setTodoItems] = useState(itemStorage.getItems());
+  
+  useEffect(() => {
+    itemStorage.saveItems(todoItems)
+  }, [todoItems]);
 
 const addItem = (title) => {
     const newItem = { title, completed: false };

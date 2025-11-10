@@ -4,14 +4,12 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 
 function CreateTodo({onCreateItem}) {
 const [title, setTitle] = useState("");
-//   const [desc, setDesc] = useState("");
 
 const handleSubmit = (e) => {
     e.preventDefault();
     if (!title.trim()) return; // prevent empty titles
     onCreateItem(title);
     setTitle(""); // clear after add
-    // setDesc("");
   };
 
   return (
