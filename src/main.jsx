@@ -7,5 +7,5 @@ import itemStorage from './item-storage'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App todoItems={itemStorage.getItems()} onSaveItems={itemStorage.saveItems}/>
-  </StrictMode>,
+  </StrictMode>
 )

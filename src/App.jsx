@@ -10,49 +10,49 @@ function App() {
 
 const [todoItems, setTodoItems] = useState(itemStorage.getItems());
   
-  useEffect(() => {
-    itemStorage.saveItems(todoItems)
-  }, [todoItems]);
+useEffect(() => {
+  itemStorage.saveItems(todoItems)
+}, [todoItems]);
 
 const addItem = (title) => {
-    const newItem = { title, completed: false };
-    setTodoItems((prev) => [...prev, newItem]);
-  };
+  const newItem = { title, completed: false };
+  setTodoItems((prev) => [...prev, newItem]);
+};
 
-  const saveItem = (index, editedItem) => {
-    setTodoItems((prev) =>
-      prev.map((item, i) => {
-        if(i === index) {
-          item.title = editedItem.title;
-          item.desc = editedItem.desc
-          return item
-        } else {
-          return item
-        }
+const saveItem = (index, editedItem) => {
+  setTodoItems((prev) =>
+    prev.map((item, i) => {
+      if(i === index) {
+        item.title = editedItem.title;
+        item.desc = editedItem.desc
+        return item
+      } else {
+        return item
       }
-      )
-    );
-  }
+    }
+    )
+  );
+}
 
 const handleToggleCompleted = (index) => {
-    setTodoItems((prev) =>
-      prev.map((item, i) =>
-        i === index ? { ...item, completed: !item.completed } : item
-      )
-    );
-  };
+  setTodoItems((prev) =>
+    prev.map((item, i) =>
+      i === index ? { ...item, completed: !item.completed } : item
+    )
+  );
+};
 
 let items = todoItems.map((item, index) => (
   <div className='row align-items-center p-3' key={index}>
     <div className='col-11'>
-    <TodoItem title={item.title} 
-    desc={item.desc} completed={item.completed} 
-    onToggleCompleted={() => handleToggleCompleted(index)}/>
+      <TodoItem title={item.title} 
+        desc={item.desc} completed={item.completed} 
+        onToggleCompleted={() => handleToggleCompleted(index)}/>
     </div>
     <div className="col">
       <EditModal initialTitle={item.title}
-          initialDesc={item.desc}
-          onSave={(editedItem) => saveItem(index, editedItem)}/>
+        initialDesc={item.desc}
+        onSave={(editedItem) => saveItem(index, editedItem)}/>
     </div>
   </div>
 ))
@@ -60,19 +60,11 @@ let items = todoItems.map((item, index) => (
   return (
     <>
       <div className='container'>
-        <div className='mt-2 mb-5'><CreateTodo onCreateItem={addItem}/></div>
+        <div className='mt-2 mb-5'>
+          <CreateTodo onCreateItem={addItem}/>
+        </div>
         <div>
           {items}
-          {/* <TodoItem title="Item 1" desc="Item 1 Desc" completed={true} />
-          <TodoItem title="Item 2" completed={false} /> */}
-
-          {/* <div className='todo-item p-3 mb-5 d-flex justify-content-between rounded'>
-            <div>
-              <h5>Item1</h5>
-              <p>Short desc</p>
-            </div>
-            <button className='btn btn-danger'>Not Completed</button>
-          </div>          */}
         </div>
       </div>
     </>

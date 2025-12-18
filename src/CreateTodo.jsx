@@ -6,26 +6,26 @@ function CreateTodo({onCreateItem}) {
 const [title, setTitle] = useState("");
 
 const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!title.trim()) return; // prevent empty titles
-    onCreateItem(title);
-    setTitle(""); // clear after add
-  };
+  e.preventDefault();
+  if (!title.trim()) return; // prevent empty titles
+  onCreateItem(title);
+  setTitle(""); // clear after add
+};
 
-  return (
-    <form onSubmit={handleSubmit}>
-        <div className='row mb-3'>
-            <label htmlFor='todoTitle' className='col-sm-2 col-form-label'>Title</label>
-            <div className='col-sm-6'>
-                <input type='text' className='form-control' id='todoTitle' value={title}
-          onChange={(e) => setTitle(e.target.value)}/>
-            </div>
-            <div className='col-sm-2'>
-                <button className="btn btn-primary">Create</button>
-            </div>
-        </div>
-    </form>  
-  )
+return (
+  <form onSubmit={handleSubmit}>
+    <div className='row mb-3'>
+      <label htmlFor='todoTitle' className='col-sm-2 col-form-label'>Title</label>
+      <div className='col-sm-6'>
+        <input type='text' className='form-control' id='todoTitle' value={title}
+  onChange={(e) => setTitle(e.target.value)}/>
+      </div>
+      <div className='col-sm-2'>
+        <button className="btn btn-primary">Create</button>
+      </div>
+    </div>
+  </form>  
+)
 }
 
 export default CreateTodo

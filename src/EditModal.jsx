@@ -3,7 +3,7 @@ import './App.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 function EditModal({ initialTitle, initialDesc, onSave }) {
-    const [show, setShow]=useState(false)
+    const [show, setShow] = useState(false)
     const [title, setTitle] = useState(initialTitle);
     const [desc, setDesc] = useState(initialDesc || 'Default Text');
 
@@ -61,14 +61,7 @@ function EditModal({ initialTitle, initialDesc, onSave }) {
                     <textarea cols="30" rows="5" ref={descRef}
                     className="form-control" placeholder="Description" 
                     defaultValue={desc} onChange={(e) => setDesc(e.target.value)}>
-                    </textarea>
-                  {/* <input
-                    type="text"
-                    className="form-control"
-                    placeholder="Description"
-                    value={desc}
-                    onChange={(e) => setDesc(e.target.value)}
-                  /> */}
+                    </textarea>                  
                 </div>
               </div>
 
